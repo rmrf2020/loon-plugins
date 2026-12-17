@@ -1,6 +1,3 @@
-/*
-引用地址：https://raw.githubusercontent.com/RuCu6/Loon/main/Scripts/weibo.js
-*/
 // 2026-04-23 18:00
 
 const url = $request.url;

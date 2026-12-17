@@ -1,14 +1,9 @@
 #!name=贝壳找房去广告
 #!desc=移除开屏广告、弹窗广告、悬浮广告、信息流推广、我家页面的装修推荐。移除我的页面的专属推荐、游戏入口、钱包入口。
-#!openUrl=https://apps.apple.com/app/id1347663353
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!tag=去广告
-#!system=
-#!system_version=
 #!loon_version=3.5.1(998)
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Beike.png
-#!date=2026-10-02 13:57:49
+#!icon=https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/icons/Beike_remove_ads.png
+#!date=2026-12-17
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/apps\.api\.ke\.com\/platform\/shellapp\/homepage\/initData\/mini\?/i then response.json.delete(["data.bootpage", "data.bottom_bar_activity"])

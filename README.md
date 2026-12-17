@@ -1,27 +1,24 @@
 # loon-plugins
 
-个人自托管、经源码静态审计与净化的 **Loon** 去广告及工具插件集（所有运行时 `.js` 与 `.jq` 资源均在仓内闭环固定，不依赖外部第三方个人域名，杜绝 MITM 脚本供应链投毒或上游静默改崩正常功能）。
+自维护、经源码审计与净化的 **Loon** 去广告及工具插件集。所有插件（`.lpx`）、图标（`.png`）、脚本（`.js`）与过滤器（`.jq`）均在本仓库内完全闭环托管，无任何第三方外部脚本或图标外链依赖。
 
 ## 目录结构
 
 | 目录 | 说明 |
 |---|---|
-| `plugins/` | Loon `.lpx` 插件文件（25 个），内部脚本与 JQ 路径全部指向本仓库 `main` 分支固定直链 |
-| `scripts/` | 经审计固化的 JavaScript 响应/请求处理脚本 |
-| `jq/` | 纯声明式 JQ JSON 裁剪过滤器（高德、哔哩哔哩、什么值得买） |
-| `docs/CAPTURE_GUIDE.md` | **接口变更抓包排障与规则维护实战手册**（功能误伤定位、新广告接口抓包、AI 辅助写规则） |
-| `tools/audit.py` | 仓库安全与完整性门禁（断链检查、第三方未固定脚本检查、危险调用与私网信息扫描） |
-| `tools/check_upstream.py` | 上游规则差异对比工具（只拉取对比 `diff`，人工/Agent 审计后再决定是否合入） |
+| `plugins/` | 25 个 Loon `.lpx` 插件（极简无外链头信息，所有资源直链均固定指向本仓） |
+| `icons/` | 25 个本地化插件图标 |
+| `scripts/` | 净化后的 JavaScript 响应/请求处理脚本 |
+| `jq/` | 声明式 JQ JSON 裁剪过滤器 |
+| `docs/CAPTURE_GUIDE.md` | **接口变更抓包排障与去广告规则维护手册** |
+| `tools/audit.py` | 仓库安全、隐私与零外链完整性门禁 |
 
-## 重点净化记录
+## 重点定制与净化
 
-- **`RedPaper_remove_ads.lpx`（小红书纯去广告修复版）**：
-  - 移除了对图片对象存储桶 `ci.xiaohongshu.com` 的 MITM 解密，保障私信/群聊添加自定义表情与图片上传 100% 正常；
-  - 在 `/v1/system_service/config` 中保留 `data.store` 与 `app_theme`，仅剔除 `loading_img` 与 `splash`；
-  - 移除了评论区强改 `comment_type`、篡改 `red_id` 字段以及滑动信息流时高频写盘（`$persistentStore.write`）的非去广告逻辑。
-- **`PinDuoDuo_remove_ads.lpx`**：二级前端净化 chunk 已与官方包逐行比对并固化入库，消除外部远程脚本注入。
-- **`WexinMiniPrograms_Remove_ads.lpx`**：移除了茶颜悦色小程序中已失效（`404`）的外部横幅图片替换。
-
-## 致谢与上游来源
-
-本仓库规则与脚本整理自开源社区优秀项目（包括但不限于 `RuCu6`、`fmz200`、`kokoryh`、`Maasea`、`VirgilClyne / NSRingo`、`zZPiglet`、`baby`、`luestr / kelee`），原始版权归各原作者所有，仅作个人去广告审计固化与研究学习使用。
+- **高德地图（`Amap_remove_ads`）**：
+  - 压制 `amap.com` 的 QUIC（HTTP/3）与阿里 `amdc` HTTPDNS 绕过，确保 MITM 稳定命中；
+  - 深度精简「我的」页面：保留足迹、语音包/爱车卡片与「订单 / 收藏 / 待评价 / 钱包卡券」，剔除「借钱」入口以及订单下方的「达人任务」、营销活动横滑卡与底部「猜你喜欢」瀑布流。
+- **小红书（`RedPaper_remove_ads`）**：
+  - 纯去广告模式：仅过滤开屏、信息流、搜索与详情页推广，不劫持 `ci.xiaohongshu.com` 对象存储，不删 `data.store` 配置，保障聊天添加自定义表情与发图正常。
+- **拼多多（`PinDuoDuo_remove_ads`）** 与 **微信小程序（`WexinMiniPrograms_Remove_ads`）**：
+  - 二级净化脚本已审计内聚入库，清理失效资源链接。

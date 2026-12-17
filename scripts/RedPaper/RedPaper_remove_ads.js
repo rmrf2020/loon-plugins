@@ -1,11 +1,3 @@
-/*
- * RedPaper (Xiaohongshu) Pure Adblock Script
- * Derived from RuCu6/fmz200 upstream; purified for pure adblocking only:
- *   - Preserves `obj.data.store` & `app_theme` in /v1/system_service/config (fixes chat custom emoji/sticker store)
- *   - Removes comment_type mutation & red_id->fmz200 field tampering
- *   - Removes $persistentStore write spam on feed scroll
- */
-
 const url = $request.url;
 if (!$response.body) $done({});
 

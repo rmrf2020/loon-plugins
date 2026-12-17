@@ -1,11 +1,9 @@
-#!name=小红书去广告（纯净修复版）
+#!name=小红书去广告
 #!desc=仅过滤开屏、信息流、搜索与详情页推广广告；不劫持 ci.xiaohongshu.com 对象存储，不误删表情商店配置，保障聊天自定义表情正常添加。
-#!openUrl=https://apps.apple.com/app/id741292507
-#!author=RuCu6, fmz200 (purified by rmrf2020)
 #!tag=去广告
 #!loon_version=3.5.1(998)
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RedPaper.png
-#!date=2026-12-17 09:00:00
+#!icon=https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/icons/RedPaper_remove_ads.png
+#!date=2026-12-17
 
 [Rule]
 AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)), REJECT

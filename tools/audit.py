@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Security, privacy, and link-integrity gatekeeper for loon-plugins."""
+"""Security, privacy, zero-external-link, and metadata gatekeeper for loon-plugins."""
 import os
 import re
 import sys
@@ -14,6 +14,8 @@ FORBIDDEN_PATTERNS = [
     (re.compile(r"private-key\s*=\s*[\"']?[A-Za-z0-9+/]{30,}="), "WireGuard private key"),
     (re.compile(r"\b(?:192\.168|10\.76)\.\d{1,3}\.\d{1,3}\b"), "Private LAN/VPN IP address"),
     (re.compile(r"\b_0x[0-9a-fA-F]{4,}\b"), "Hex-obfuscated JS identifier (_0x...)"),
+    (re.compile(r"kelee\.one", re.I), "External third-party domain reference"),
+    (re.compile(r"^#!(?:author|homepage|openUrl)\b", re.M), "Disallowed plugin metadata field"),
 ]
 
 errors = []
@@ -25,27 +27,23 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
     for fn in sorted(filenames):
         path = os.path.join(dirpath, fn)
         rel = os.path.normpath(os.path.join(rel_dir, fn))
-        if rel.startswith("tools/"):
+        if rel.startswith(("tools/", "icons/")):
             continue
         checked_files += 1
         txt = open(path, encoding="utf-8", errors="replace").read()
 
-        # 1. Privacy & secret patterns
         for pat, desc in FORBIDDEN_PATTERNS:
             m = pat.search(txt)
             if m:
-                errors.append(f"[SECRET/PRIVACY] {rel}: matched {desc} ({m.group(0)[:32]})")
+                errors.append(f"[POLICY] {rel}: matched {desc} ({m.group(0)[:40]})")
 
-        # 2. Ensure no active runtime dependency on kelee.one remains in plugins/, scripts/, jq/
-        if rel.startswith(("plugins/", "scripts/", "jq/")):
-            for i, line in enumerate(txt.splitlines(), 1):
-                s = line.strip()
-                if s.startswith("#"):
-                    continue
-                if "kelee.one" in s:
-                    errors.append(f"[UNPINNED_KELEE] {rel}:L{i}: active reference to kelee.one -> {s[:100]}")
+        if rel.startswith("plugins/"):
+            for line in txt.splitlines():
+                if line.startswith("#!icon="):
+                    icon_url = line.split("=", 1)[1].strip()
+                    if not icon_url.startswith(RAW_PREFIX + "icons/"):
+                        errors.append(f"[EXTERNAL_ICON] {rel}: icon is not self-hosted -> {icon_url}")
 
-        # 3. Verify all self-hosted raw.githubusercontent.com links resolve to real files in this repo
         for m in re.findall(re.escape(RAW_PREFIX) + r"([^\s\"'\),`]+)", txt):
             target = os.path.join(ROOT, m)
             if not os.path.isfile(target):
@@ -57,4 +55,4 @@ if errors:
         print(" -", e)
     sys.exit(1)
 
-print(f"AUDIT PASSED: {checked_files} files verified (0 privacy leaks, 0 unpinned kelee.one runtime refs, 0 broken links).")
+print(f"AUDIT PASSED: {checked_files} text files + {len(os.listdir(os.path.join(ROOT, 'icons')))} icons verified (0 external metadata/links, 0 privacy leaks, 0 broken refs).")

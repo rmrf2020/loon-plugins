@@ -1,14 +1,9 @@
 #!name=什么值得买去广告
 #!desc=移除开屏广告、信息流广告、各类横幅广告、搜索页广告、文章内广告，移除活动皮肤、精简我的页面。
-#!openUrl=https://apps.apple.com/app/id518213356
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!tag=去广告
-#!system=
-#!system_version=
 #!loon_version=3.5.1(998)
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/smzdm.png
-#!date=2026-10-02 13:57:49
+#!icon=https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/icons/smzdm_remove_ads.png
+#!date=2026-12-17
 
 [Rule]
 DOMAIN, adx-api.zdmimg.com, REJECT

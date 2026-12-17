@@ -1,6 +1,3 @@
-/*
-脚本引用https://raw.githubusercontent.com/RuCu6/QuanX/main/Scripts/jingdong.js
-*/
 // 2024-01-23 09:50
 
 const url = $request.url;

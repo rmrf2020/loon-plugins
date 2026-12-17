@@ -1,14 +1,9 @@
 #!name=微博去广告
 #!desc=过滤微博广告及去除各部分推广模块
-#!openUrl=https://apps.apple.com/app/id350962117
-#!author=RuCu6[https://github.com/RuCu6], zmqcherish[https://github.com/zmqcherish]
 #!tag=去广告
-#!system=
-#!system_version=
 #!loon_version=3.5.1(998)
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weibo.png
-#!date=2026-10-02 13:57:49
+#!icon=https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/icons/Weibo_remove_ads.png
+#!date=2026-12-17
 
 [Rule]
 DOMAIN-SUFFIX, uve.weibo.com, DIRECT

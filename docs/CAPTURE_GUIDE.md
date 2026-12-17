@@ -59,21 +59,3 @@ Loon 的 MITM 只能解密 TCP 上的 HTTPS，看不到 UDP 上的 QUIC 流量�
    > “这是某 App 升级后的信息流接口 URL 和响应 JSON，帮我在 `~/projects/loon-plugins` 对应的插件里更新纯去广告过滤规则（优先用 Loon 原生 `response.jq` 或轻量 JS，不要碰非广告字段），跑完 `python3 tools/audit.py` 后推送到 GitHub。”
 3. `git push` 后，在手机 Loon → **插件** 页面下拉刷新（或点进该插件点一次更新），新规则即刻生效。
 
----
-
-## 场景三：安全同步上游社区的规则更新
-
-本仓库自带 `tools/check_upstream.py`，**绝不自动覆盖本地文件**，只做差异预览：
-
-```bash
-cd ~/projects/loon-plugins
-python3 tools/check_upstream.py
-```
-
-- 脚本会把上游最新文件拉到系统临时目录，并打印哪些文件发生了变化以及具体的 `unified diff`。
-- 看到上游适配了某个 App 的新广告接口时，只把**纯去广告**的那几行正则或 JSON 过滤挑进来（避开上游可能夹带的水印破解、远程脚本替换或过度删字段），最后执行：
-
-```bash
-python3 tools/audit.py
-git add -A && git commit -m "fix(<app>): update ad endpoint regex" && git push
-```

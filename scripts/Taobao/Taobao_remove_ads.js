@@ -1,6 +1,3 @@
-/*
-脚本引用https://raw.githubusercontent.com/RuCu6/QuanX/main/Scripts/myBlockAds.js
-*/
 // 2024-01-12 09:10
 
 const url = $request.url;

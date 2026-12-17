@@ -1,6 +1,3 @@
-/*
-引用地址https://raw.githubusercontent.com/RuCu6/QuanX/main/Scripts/header.js
-*/
 // 2024-11-24 18:15
 
 const url = $request.url;

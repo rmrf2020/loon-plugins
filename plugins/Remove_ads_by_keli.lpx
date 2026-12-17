@@ -1,14 +1,9 @@
-#!name=可莉广告过滤器
-#!desc=可莉自用的广告过滤器
-#!openUrl=
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!name=通用广告过滤器
+#!desc=通用开屏与应用内广告过滤器
 #!tag=去广告
-#!system=
-#!system_version=
 #!loon_version=3.5.1(998)
-#!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/KeLee.png
-#!date=2026-10-02 13:57:49
+#!icon=https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/icons/Remove_ads_by_keli.png
+#!date=2026-12-17
 
 [Rule]
 DOMAIN, acdn.adnxs.com, REJECT
