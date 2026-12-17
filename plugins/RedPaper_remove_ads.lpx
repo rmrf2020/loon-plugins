@@ -1,0 +1,36 @@
+#!name=小红书去广告（纯净修复版）
+#!desc=仅过滤开屏、信息流、搜索与详情页推广广告；不劫持 ci.xiaohongshu.com 对象存储，不误删表情商店配置，保障聊天自定义表情正常添加。
+#!openUrl=https://apps.apple.com/app/id741292507
+#!author=RuCu6, fmz200 (purified by rmrf2020)
+#!tag=去广告
+#!loon_version=3.5.1(998)
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/RedPaper.png
+#!date=2026-12-17 09:00:00
+
+[Rule]
+AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)), REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/www\.xiaohongshu\.com\/api\/marketing\/box\/trigger\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v2\/guide\/user_banner|v3\/note\/guide)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/www\.xiaohongshu\.com\/api\/sns\/(?:v1\/ads\/resource|v2\/hey\/\w+\/hey_gallery)/i then reject_dict(200)
+
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/banner_list$/i then response.json.replace("data", "{}")
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/search\/hot_list$/i then response.json.replace("data.items", "[]")
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/hint/i then response.json.replace("data.hint_words", "[]")
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/search\/trending\?/i then response.json.replace(["data.queries", "data.hint_word"], ["[]", "{}"])
+
+[Script]
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system\/service\/ui\/config\?/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除侧边栏营销组件", requires_body=true
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v1\/system_service\/config\?/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除开屏配置(保留表情商店)", requires_body=true
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/system_service\/splash_config/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除开屏广告", requires_body=true
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v2\/(?:note\/widgets|user\/followings\/followfeed)/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除详情页推广与关注推荐", requires_body=true
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/followfeed\?/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除关注流推荐", requires_body=true
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v5\/recommend\/user\/follow_recommend\?/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除可能感兴趣的人", requires_body=true
+response if ${url} ~= /^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/v4\/note\/videofeed/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除视频流广告", requires_body=true
+response if ${url} ~= /^https:\/\/(?:edith|rec)\.xiaohongshu\.com\/api\/sns\/v6\/homefeed\?/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除首页信息流广告", requires_body=true
+response if ${url} ~= /^https:\/\/(?:edith|so)\.xiaohongshu\.com\/api\/sns\/v10\/search\/notes\?/i then script("https://raw.githubusercontent.com/rmrf2020/loon-plugins/main/scripts/RedPaper/RedPaper_remove_ads.js") with tag="移除搜索页推广", requires_body=true
+
+[MitM]
+hostname = edith.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, www.xiaohongshu.com
