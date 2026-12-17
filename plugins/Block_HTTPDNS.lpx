@@ -102,6 +102,13 @@ DOMAIN, ucdc.upaas.quark.cn, REJECT
 
 DOMAIN, httpdns.danuoyi.tbcache.com, REJECT
 
+DOMAIN, amdc.m.taobao.com, REJECT
+DOMAIN, amdc.alibabachengdun.com, REJECT
+IP-CIDR, 59.82.96.59/32, REJECT, no-resolve
+IP-CIDR, 59.82.99.15/32, REJECT, no-resolve
+IP-CIDR, 59.82.99.25/32, REJECT, no-resolve
+IP-CIDR, 59.82.99.43/32, REJECT, no-resolve
+IP-CIDR, 59.82.99.81/32, REJECT, no-resolve
 URL-REGEX, "^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch", REJECT
 URL-REGEX, "^http:\/\/47\.246\.103\.9\/amdc\/mobileDispatch", REJECT
 URL-REGEX, "^http:\/\/47\.246\.103\.10\/amdc\/mobileDispatch", REJECT
